@@ -3,6 +3,8 @@ on:
   push:
     branches: [main, master]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,7 +25,6 @@ jobs:
       - name: Prepare Android SDK
         run: |
           SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
-          echo "Using Android SDK at $SDK"
           echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
           SDKM="$SDK/cmdline-tools/latest/bin/sdkmanager"
@@ -31,15 +32,25 @@ jobs:
             yes | "$SDKM" --licenses > /dev/null 2>&1 || true
             "$SDKM" "platforms;android-34" "build-tools;34.0.0" > /dev/null || true
           fi
-          echo "platforms:"; ls "$SDK/platforms" || true
-          echo "build-tools:"; ls "$SDK/build-tools" || true
       - name: Set up Gradle 8.7
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
       - name: Build debug APK
         working-directory: ${{ env.PROJECT_DIR }}
-        run: gradle assembleDebug --stacktrace --no-daemon
+        run: |
+          set -o pipefail
+          gradle assembleDebug --stacktrace --no-daemon --console=plain 2>&1 | tee "$GITHUB_WORKSPACE/build.log"
+      - name: Publish build log on failure
+        if: failure()
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          rm -rf /tmp/logrepo && mkdir -p /tmp/logrepo && cd /tmp/logrepo
+          git init -q -b build-log
+          cp "$GITHUB_WORKSPACE/build.log" build.log 2>/dev/null || echo "no build.log captured" > build.log
+          git add build.log
+          git -c user.name=waveamp-ci -c user.email=ci@users.noreply.github.com commit -q -m "Build log"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/build-log
       - name: Upload the APK
         uses: actions/upload-artifact@v4
         with:
