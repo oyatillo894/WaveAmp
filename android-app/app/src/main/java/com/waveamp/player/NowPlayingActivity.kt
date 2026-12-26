@@ -361,7 +361,7 @@ class NowPlayingActivity : AppCompatActivity(), PlayerEngine.Listener {
     private fun cycleSpeed() {
         val idx = speeds.indexOfFirst { kotlin.math.abs(it - engine.speed) < 0.01f }
         val next = speeds[(idx + 1) % speeds.size]
-        engine.setSpeed(next)
+        engine.changeSpeed(next)
         speedChip.text = "Speed ${next}×"
         val msg = if (engine.current?.isDemo == true) "Demo tracks play at natural speed — speed applies to device audio files"
         else "Playback speed ${next}×"

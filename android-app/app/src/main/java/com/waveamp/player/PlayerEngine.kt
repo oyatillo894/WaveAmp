@@ -195,7 +195,7 @@ class PlayerEngine(private val context: Context) {
         audioManager.getStreamVolume(AudioManager.STREAM_MUSIC) * 100 / max
     } catch (e: Exception) { 80 }
 
-    fun setSpeed(newSpeed: Float) {
+    fun changeSpeed(newSpeed: Float) {
         speed = newSpeed
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             try {
