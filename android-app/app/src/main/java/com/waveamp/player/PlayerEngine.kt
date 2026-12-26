@@ -56,7 +56,7 @@ class PlayerEngine(private val context: Context) {
     var bassPercent: Int = 25
         set(v) {
             field = v.coerceIn(0, 1000)
-            try { bassBoost?.strength = field.toShort() } catch (e: Exception) { }
+            try { bassBoost?.setStrength(field.toShort()) } catch (e: Exception) { }
         }
 
     val current: Track? get() = queue.getOrNull(index)
@@ -241,7 +241,7 @@ class PlayerEngine(private val context: Context) {
             // Re-apply the user's saved settings to the fresh audio session.
             applyBandGainsDb(eqBandsDb)
             eq?.enabled = eqOn
-            try { bassBoost?.strength = bassPercent.toShort() } catch (e: Exception) { }
+            try { bassBoost?.setStrength(bassPercent.toShort()) } catch (e: Exception) { }
         } catch (e: Exception) { /* effects unsupported on this device */ }
     }
 

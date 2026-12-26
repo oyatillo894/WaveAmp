@@ -78,11 +78,15 @@ object MusicScanner {
 
     fun sortTracks(list: List<Track>, mode: SortMode): List<Track> = when (mode) {
         SortMode.TITLE -> list.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.title })
-        SortMode.ARTIST -> list.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.artist }
-            .thenBy(String.CASE_INSENSITIVE_ORDER) { it.album }
-            .thenBy { it.trackNo }.thenBy(String.CASE_INSENSITIVE_ORDER) { it.title })
-        SortMode.ALBUM -> list.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.album }
-            .thenBy { it.trackNo }.thenBy(String.CASE_INSENSITIVE_ORDER) { it.title })
+        SortMode.ARTIST -> list.sortedWith(compareBy<Track, String>(String.CASE_INSENSITIVE_ORDER) { it.artist }
+                .thenBy(String.CASE_INSENSITIVE_ORDER) { it.album }
+                .thenBy { it.trackNo }
+                .thenBy(String.CASE_INSENSITIVE_ORDER) { it.title }
+        )
+        SortMode.ALBUM -> list.sortedWith(compareBy<Track, String>(String.CASE_INSENSITIVE_ORDER) { it.album }
+                .thenBy { it.trackNo }
+                .thenBy(String.CASE_INSENSITIVE_ORDER) { it.title }
+        )
         SortMode.DATE -> list.sortedByDescending { it.dateAdded }
         SortMode.DURATION -> list.sortedByDescending { it.durationMs }
     }

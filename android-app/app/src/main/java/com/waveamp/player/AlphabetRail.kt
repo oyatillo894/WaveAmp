@@ -36,7 +36,7 @@ class AlphabetRail @JvmOverloads constructor(ctx: Context, attrs: AttributeSet? 
             val cy = slot * i + slot / 2f
             if (i == active) {
                 bubble.color = accent
-                canvas.drawCircle(width / 2f, cy, minOf(width, slot) * 0.54f, bubble)
+                canvas.drawCircle(width / 2f, cy, minOf(width.toFloat(), slot) * 0.54f, bubble)
                 textPaint.color = Color.WHITE
             } else {
                 textPaint.color = letterColor

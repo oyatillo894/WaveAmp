@@ -96,9 +96,9 @@ class VisualizerActivity : AppCompatActivity(), PlayerEngine.Listener {
             setPadding(dp(16f), dp(40f), dp(16f), dp(28f))
             background = GradientDrawable().apply {
                 shape = GradientDrawable.RECTANGLE
-                gradient = GradientDrawable.RADIAL_GRADIENT
+                gradientType = GradientDrawable.RADIAL_GRADIENT
                 colors = intArrayOf(blendColors(palette.bg, palette.accent, 0.22f), palette.bg)
-                gradientRadius = 1100
+                gradientRadius = 1100f
             }
         }
 
